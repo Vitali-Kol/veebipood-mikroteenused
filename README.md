@@ -1,61 +1,129 @@
-# Veebipood
 
-<!-- TODO: Kirjelda mis see rakendus on -->
+#  veebipood-mikroteenused
 
-## Tehnoloogiad
+##  Projektikirjeldus
 
-<!-- TODO -->
+See projekt on **mikroteenustel põhinev veebipoe backend-süsteem**, mis koosneb mitmest iseseisvast teenusest. Kõik teenused suhtlevad omavahel API Gateway kaudu ning töötavad eraldi Docker konteinerites.
 
-## Käivitamine
+---
 
-<!-- TODO -->
+##  Arhitektuur
 
-## Testikasutajad
+Süsteem koosneb järgmistest teenustest:
 
-<!-- TODO -->
+- **API Gateway** – kõigi päringute keskne sisenemispunkt  
+- **User Service** – kasutajate haldus (registreerimine, autentimine)  
+- **Product Service** – toodete haldus  
+- **Order Service** – tellimuste haldus  
 
-## Teadaolevad vead
+Kõik teenused töötavad iseseisvalt ja suhtlevad omavahel REST API kaudu.
 
-Rakenduses on kaks viga mida pead parandama:
+---
 
-1. `src/routes/products.js` — otsing ei tööta
-2. `src/routes/orders.js` — tellimuse staatus on vale
+##  Tehnoloogiad
 
-## API endpointid
+- Node.js / Express  
+- Docker & Docker Compose  
+- REST API  
+- JSON  
 
-### Kasutajad
+---
 
-| Meetod | URL | Kirjeldus |
-|--------|-----|-----------|
-| POST | /api/users/signup | <!-- TODO --> |
-| POST | /api/users/login | <!-- TODO --> |
-| POST | /api/users/logout | <!-- TODO --> |
-| GET | /api/users/me | <!-- TODO --> |
+##  Käivitamine
 
-### Tooted
+### 1. Klooni projekt
 
-| Meetod | URL | Kirjeldus |
-|--------|-----|-----------|
-| GET | /api/products | <!-- TODO --> |
-| GET | /api/products/:id | <!-- TODO --> |
-| GET | /api/products/search | <!-- TODO --> |
-| GET | /api/products/categories | <!-- TODO --> |
-| GET | /api/products/category/:cat | <!-- TODO --> |
+```bash
+git clone https://github.com/Vitali-Kol/veebipood-mikroteenused.git
+cd veebipood-mikroteenused
+````
 
-### Tellimused
+### 2. Käivita Dockeriga
 
-| Meetod | URL | Kirjeldus |
-|--------|-----|-----------|
-| POST | /api/orders | <!-- TODO --> |
-| GET | /api/orders | <!-- TODO --> |
-| GET | /api/orders/me | <!-- TODO --> |
-| GET | /api/orders/:id | <!-- TODO --> |
-| PATCH | /api/orders/:id/status | <!-- TODO --> |
+```bash
+docker-compose up --build
+```
 
-## Arhitektuur
+---
 
-<!-- TODO: Mis arhitektuur see rakendus kasutab ja miks? -->
+##  Teenused
 
-## GitHub Actions
+Tüüpilised aadressid:
 
-<!-- TODO: Kirjelda mis toimub automaatselt -->
+* API Gateway → [http://localhost:8000](http://localhost:8000)
+* User Service → [http://localhost:8001](http://localhost:8001)
+* Product Service → [http://localhost:8002](http://localhost:8002)
+* Order Service → [http://localhost:8003](http://localhost:8003)
+
+---
+
+##  API näited
+
+###  Kasutaja registreerimine
+
+```http
+POST /register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+```
+
+###  Sisselogimine
+
+```http
+POST /login
+Content-Type: application/json
+```
+
+###  Toodete loetelu
+
+```http
+GET /products
+```
+
+###  Tellimuse loomine
+
+```http
+POST /orders
+Content-Type: application/json
+```
+
+---
+
+##  Ideoloogia
+
+Mikroteenuste arhitektuuri eesmärk:
+
+* iga teenus vastutab ainult ühe osa eest
+* süsteem on skaleeritav
+* teenuseid saab eraldi arendada ja muuta
+* ühe teenuse viga ei lõhu kogu süsteemi
+
+---
+
+##  Projekti struktuur
+
+```
+veebipood/
+│
+├── api-gateway/
+├── user-service/
+├── product-service/
+├── order-service/
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+##  Märkused
+
+* Kõik teenused töötavad eraldi Docker konteinerites
+* Suhtlus toimub REST API kaudu
+* Gateway suunab kõik päringud õigesse teenusesse
+* Süsteem on mõeldud arendamiseks ja skaleerimiseks
+
+
